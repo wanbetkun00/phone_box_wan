@@ -873,6 +873,7 @@ public sealed class AntigravityTests
     {
         // go-keyring writes service "gemini", user "antigravity" as "gemini:antigravity" on Windows
         Assert.Equal("gemini:antigravity", QuotaMonitor.AntigravityCredentialTarget);
+        Assert.Equal(["gemini:antigravity", "gemini:antigravity-unified"], QuotaMonitor.AntigravityCredentialTargets);
         Assert.Equal("{'service': 'gemini', 'username': 'antigravity'}", QuotaMonitor.AntigravitySecretServiceQuery);
     }
 

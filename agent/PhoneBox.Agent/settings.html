@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico">
 <script>
 // Apply the saved color scheme before the first paint so the page doesn't flash the wrong one.
-try { const t = localStorage.getItem('pb-color-scheme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+try { const t = localStorage.getItem('pb-color-scheme'); if (t === 'light' || t === 'dark' || t === 'rog') document.documentElement.dataset.theme = t; } catch (_) {}
 </script>
 <style>
 :root {
@@ -608,6 +608,16 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   .grid2 { grid-template-columns: 1fr; }
   .deck { --cols: 3 !important; }
 }
+
+:root[data-theme="rog"] {
+  color-scheme: dark; --bg: #06080e; --panel: #101521; --panel-2: #161c29; --line: #344254;
+  --text: #edf8ff; --muted: #b2bfd1; --accent: #00f0ff;
+}
+:root[data-theme="rog"] body { background: radial-gradient(ellipse at top right,#152538,transparent 50%), radial-gradient(ellipse at bottom left,#280e27,transparent 55%),var(--bg); }
+:root[data-theme="rog"] header { background: #0d111bf5; border-bottom: 2px solid; border-image: linear-gradient(90deg,#ff004d,#9d4edd,#00f0ff) 1; }
+:root[data-theme="rog"] .card, :root[data-theme="rog"] .phone, :root[data-theme="rog"] .wb { border-color:#314956; border-radius:14px 3px; box-shadow: inset 0 1px #6680a444,0 3px 12px #0006; }
+:root[data-theme="rog"] .canvas { background-color:#0c111b; background-image:linear-gradient(#00f0ff16 1px,transparent 1px),linear-gradient(90deg,#00f0ff16 1px,transparent 1px); background-size:20px 20px; }
+:root[data-theme="rog"] .wb.sel, :root[data-theme="rog"] nav a.on, :root[data-theme="rog"] .seg button.on, :root[data-theme="rog"] .btn.primary, :root[data-theme="rog"] .switch input:checked + span { background-color:#133744; color:#e9fcff; border-radius:8px 2px; border-color:#00f0ff; box-shadow:inset 0 -2px #00dbe8,0 0 12px #00f0ff35; }
 </style>
 </head>
 <body>
@@ -619,6 +629,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   <div class="spacer"></div>
   <select id="themeSel" data-i18n-title="s.display.theme" data-i18n-aria="s.display.theme" title="Theme" aria-label="Theme" style="padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:12.5px;max-width:160px">
     <option value="auto" data-i18n="lang.auto">Follow system</option>
+    <option value="rog">ROG Neon</option>
     <option value="light" data-i18n="s.colorScheme.light">Light</option>
     <option value="dark" data-i18n="s.colorScheme.dark">Dark</option>
   </select>
@@ -1079,7 +1090,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
           <div class="field" style="margin:0"><label data-i18n="lang.label">Language</label>
             <select data-bind="display.language" id="displayLangSel"></select></div>
           <div class="field" style="margin:0"><label data-i18n="s.display.theme">Theme</label>
-            <select data-bind="display.theme"><option value="default" data-i18n="s.display.theme.default">Default</option><option value="system" data-i18n="lang.auto">Follow system</option><option value="amoled" data-i18n="s.display.theme.amoled">AMOLED black</option><option value="midnight" data-i18n="s.display.theme.midnight">Midnight blue</option><option value="warm" data-i18n="s.display.theme.warm">Warm</option><option value="graphite" data-i18n="s.display.theme.graphite">Graphite</option><option value="white" data-i18n="s.display.theme.white">White</option><option value="instrument" data-i18n="s.display.theme.instrument">Instrument</option><option value="terminal" data-i18n="s.display.theme.terminal">Terminal</option><option value="neumorphism" data-i18n="s.display.theme.neumorphism">Neumorphism</option><option value="depth" data-i18n="s.display.theme.depth">Depth</option></select></div>
+            <select data-bind="display.theme"><option value="rog" data-i18n="s.display.theme.rog">ASUS ROG Neon</option><option value="default" data-i18n="s.display.theme.default">Default</option><option value="system" data-i18n="lang.auto">Follow system</option><option value="amoled" data-i18n="s.display.theme.amoled">AMOLED black</option><option value="midnight" data-i18n="s.display.theme.midnight">Midnight blue</option><option value="warm" data-i18n="s.display.theme.warm">Warm</option><option value="graphite" data-i18n="s.display.theme.graphite">Graphite</option><option value="white" data-i18n="s.display.theme.white">White</option><option value="instrument" data-i18n="s.display.theme.instrument">Instrument</option><option value="terminal" data-i18n="s.display.theme.terminal">Terminal</option><option value="neumorphism" data-i18n="s.display.theme.neumorphism">Neumorphism</option><option value="depth" data-i18n="s.display.theme.depth">Depth</option></select></div>
           <div class="field" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
           <label class="check" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>
@@ -6863,10 +6874,10 @@ function appearanceEditor(owner, parents, label, widget = false) {
     const current = effective();
     const style = h('select', { 'aria-label': t('s.ap.surface'), onchange: e => {
       set('style', e.target.value || null); render();
-    } }, ...[['', 'Inherit / current look'], ['default', 'Original appearance'], ['cards', 'Rounded cards'], ['flat', 'Flat surfaces'], ['borderless', 'Content only'], ['seamless', 'Seamless panel'], ['glass', 'Glass']]
+    } }, ...[['', 'Inherit / current look'], ['default', 'Original appearance'], ['cards', 'Rounded cards'], ['flat', 'Flat surfaces'], ['borderless', 'Content only'], ['seamless', 'Seamless panel'], ['glass', 'Glass'], ['neon', 'ROG Neon']]
       .map(([value, text]) => h('option', { value, selected: (owner.appearance?.style || '') === value }, tl(text))));
     const fields = [h('div', { class: 'field' }, h('label', {}, t('s.ap.surface')), style)];
-    const fontLabels = { default: 'Original font', sans: 'Sans-serif', rounded: 'Rounded', condensed: 'Condensed', serif: 'Serif', mono: 'Monospace', custom: 'Custom font' };
+    const fontLabels = { default: 'Original font', sans: 'Sans-serif', rounded: 'Rounded', condensed: 'Condensed', serif: 'Serif', mono: 'Monospace', cyber: 'Chakra Petch', custom: 'Custom font' };
     const inheritedFont = (() => {
       const inherited = { ...(owner.appearance || {}) }; delete inherited.font;
       return PhoneBoxAppearance.resolve(...parents(), inherited).font;
@@ -7040,14 +7051,16 @@ function bindColorScheme() {
   const sel = $('themeSel');
   if (!sel) return;
   let saved = 'auto';
-  try { const v = localStorage.getItem('pb-color-scheme'); if (v === 'light' || v === 'dark') saved = v; } catch (_) {}
+  try { const v = localStorage.getItem('pb-color-scheme'); if (v === 'light' || v === 'dark' || v === 'rog') saved = v; } catch (_) {}
   sel.value = saved;
   // the stored choice may come from another tab: show it here too, not only in the selector
-  if (saved === 'auto') delete document.documentElement.dataset.theme;
+  if (saved === 'auto' && cfg.display?.theme === 'rog') document.documentElement.dataset.theme = 'rog';
+  else if (saved === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = saved;
   sel.onchange = () => {
     const v = sel.value;
-    if (v === 'light' || v === 'dark') document.documentElement.dataset.theme = v;
+    if (v === 'light' || v === 'dark' || v === 'rog') document.documentElement.dataset.theme = v;
+    else if (cfg.display?.theme === 'rog') document.documentElement.dataset.theme = 'rog';
     else delete document.documentElement.dataset.theme;
     try { if (v === 'auto') localStorage.removeItem('pb-color-scheme'); else localStorage.setItem('pb-color-scheme', v); } catch (_) {}
   };
@@ -7109,6 +7122,7 @@ function bindForm() {
       if (type === 'hour12') val = val === 'true' ? true : val === 'auto' ? 'auto' : false;
       if (p === 'adbPath' && val === '') val = null;
       setPath(cfg, p, val);
+      if (p === 'display.theme') bindColorScheme();
       if (p === 'display.widgetFill') $('widgetFillValue').textContent = val + '%';
       if (p === 'libreHardwareMonitorPort') renderLhmSetup();
       $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
@@ -7357,7 +7371,7 @@ function fillDefaults() {
   cfg.codexBar ??= { providers: DEFAULT_PROVIDERS, rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
     finishVibrationPattern: 'default', finishVibrationStrength: 'default',
-    showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'default', accent: '#2dd4bf' })) cfg.display[k] ??= v;
+    showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishToastSec: 3, finishSound: false, approvalSound: false, notifySound: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'rog', accent: '#2dd4bf' })) cfg.display[k] ??= v;
   cfg.charge ??= { enabled: false, min: 50, max: 80, method: 'ha' };
   cfg.steam ??= { enabled: false };
   cfg.slack ??= { enabled: false };

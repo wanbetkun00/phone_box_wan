@@ -1,0 +1,423 @@
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ChakraPetch-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ChakraPetch-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Chakra Petch"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/ChakraPetch-Bold.ttf") format("truetype"); }
+
+.rog-ticks { display: none; }
+
+/* Refined Nocturnal Cyber-ROG: Obsidian OLED void + Violet (#9d4edd) & Electric Cyan (#00f0ff).
+   Red (#ff3366) is reserved strictly for semantic alerts and waiting prompts. */
+html[data-theme="rog"]:not(.e-ink) {
+  --bg: #05060b;
+  --card-rgb: 10, 12, 20;
+  --card-alpha: .86;
+  --card-hi: #14192a;
+  --text: #eef6ff;
+  --muted: #9aa8be;
+  --dim: #7b8aa3;
+  --line: #2d3752;
+  --theme-font: "Chakra Petch", system-ui, sans-serif;
+  --rog-violet: #9d4edd;
+  --rog-cyan: #00f0ff;
+  --rog-orchid: #e879f9;
+  --rog-red: #ff3366;
+  --cpu: #00f0ff;
+  --gpu: #b77dff;
+  --ram: #2de2a6;
+  --swap: #e879f9;
+  --net: #38bdf8;
+  --up: #a78bfa;
+  --ping: #00ffd5;
+  --gputemp: #ffb703;
+  --hotspot: #ff3366;
+  --gpupower: #facc15;
+  --gpuclock: #c084fc;
+  --cputemp: #fb923c;
+  --cpupower: #6ee7b7;
+  --ok: #2de2a6;
+  --warn: #ffb703;
+  --err: #ff3366;
+  --info: #00f0ff;
+  --signal: #9d4edd;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) {
+  font-family: var(--theme-font);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night)::before {
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(0, 240, 255, .13), transparent 52%),
+    radial-gradient(ellipse at 6% 94%, rgba(157, 78, 221, .18), transparent 54%),
+    var(--bg);
+}
+
+/* Crisp obsidian cards with restrained violet-cyan edge light and precision corner slash */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.card:not([data-widget-surface]):not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html):not(.url-html),
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w:not([data-widget-surface]) .key,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w:not([data-widget-surface]) .proc,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w:not([data-widget-surface]) .q-card {
+  background-color: var(--tile-card, var(--card));
+  background-image:
+    linear-gradient(125deg, transparent 32%, rgba(157, 78, 221, .82) 34%, rgba(0, 240, 255, .82) 56%, transparent 58%),
+    linear-gradient(90deg, rgba(157, 78, 221, .55), rgba(0, 240, 255, .48) 55%, transparent);
+  background-size: 26px 4px, 100% 1px;
+  background-position: right 10px top 1px, left bottom;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(var(--ambient), .36);
+  border-radius: var(--widget-radius, 12px) 3px;
+  box-shadow: var(--rog-bloom);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night),
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] {
+  --rog-bloom: inset 0 1px 0 rgba(157, 78, 221, .22), 0 0 8px rgba(var(--ambient), .20), 0 6px 18px rgba(0, 0, 0, .48);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night).no-shadows,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night).no-shadows .w,
+html:not(.e-ink) body.no-shadows:not(.e-ink):not(.night) .w[data-widget-surface="neon"],
+html.safe-gfx body .w {
+  --rog-bloom: none;
+  --rog-text: none;
+  --rog-filter: none;
+}
+
+/* Compact structural accent bar instead of noisy "// " text prefix */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-title,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-label,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .s-label,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .ac-title,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .w-title,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .t-label,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .s-label,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .ac-title {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 600;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-title::before,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-label::before,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .s-label::before,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .ac-title::before,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .w-title::before,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .t-label::before,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .s-label::before,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .ac-title::before {
+  content: "";
+  display: inline-block;
+  width: 2.5px;
+  height: 0.85em;
+  margin-inline-end: 6px;
+  border-radius: 1px;
+  background: var(--c, var(--rog-cyan));
+  vertical-align: -0.08em;
+  flex: none;
+}
+
+@container (max-width: 118px) {
+  html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-title::before,
+  html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-label::before,
+  html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .s-label::before,
+  html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .ac-title::before,
+  html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .w-title::before,
+  html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .t-label::before,
+  html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .s-label::before,
+  html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .ac-title::before {
+    display: none;
+  }
+}
+
+/* Bold geometric Chakra Petch numerals for crisp across-desk readability */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .clock,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-val b,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .g-val,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .s-main b,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .gd-big b,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .q-pct,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-value,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .clock,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .t-val b,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .g-val,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .s-main b,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .gd-big b,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .q-pct,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .deck-value {
+  font-family: var(--widget-font, "Chakra Petch", system-ui, sans-serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: var(--rog-text, 0 0 10px rgba(var(--ambient), .30));
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-val b {
+  font-size: clamp(19px, 34cqh, 44px);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .t-sub {
+  color: #b8c6db;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .rog-ticks,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .rog-ticks {
+  display: inline;
+  stroke: var(--qc, var(--rog-cyan));
+  opacity: .55;
+  stroke-width: 1.8;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .g-dial .fg,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .q-dial .fg,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .g-dial .fg,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .q-dial .fg {
+  filter: var(--rog-filter, drop-shadow(0 0 2px var(--qc, var(--rog-cyan))));
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .track,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .bt-bar,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-meter,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .track,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .bt-bar,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .deck-meter {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 7px, transparent 7px, transparent 9px);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .gd-chips .chip,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .gd-temp,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .cpu-core-row,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .gd-chips .chip,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .gd-temp,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .cpu-core-row {
+  border: 1px solid rgba(0, 240, 255, .24);
+  background-color: rgba(157, 78, 221, .08);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .fill,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-slider,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .fill,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .deck-slider {
+  box-shadow: var(--rog-bloom);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .key:active,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-button:active,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-hold.held,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .radio-card:active,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .key:active,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .deck-button:active,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .deck-hold.held,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"] .radio-card:active {
+  transform: translateY(1px);
+  border-color: var(--k, var(--rog-cyan));
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .session-panel,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #approval .ap-card,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #navCard,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #overview,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .p-sheet,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .toast {
+  background-color: #0d101b;
+  border-color: rgba(var(--ambient), .52);
+  box-shadow: var(--rog-bloom);
+}
+
+/* Compact 42px docked page bar for 6-page cockpit */
+html[data-theme="rog"]:not(.e-ink) body.pagebar-docked:not(.e-ink):not(.night) {
+  --pb-h: 42px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar {
+  background: rgba(7, 9, 16, .92);
+  border-color: rgba(157, 78, 221, .34);
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, .55);
+  gap: 3px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .dot {
+  height: 32px;
+  padding: 0 10px;
+  gap: 5px;
+  border-radius: 8px 3px;
+  color: var(--muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: background .18s, color .18s, border-color .18s;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .dot-ic {
+  font-size: 15px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .dot-nm {
+  font-size: 11.5px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .page-all,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .page-pause {
+  min-height: 32px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #dots.pagebar .dot.on {
+  color: #f4f9ff;
+  background: linear-gradient(135deg, rgba(157, 78, 221, .30), rgba(0, 240, 255, .14));
+  box-shadow: inset 0 -2px 0 var(--rog-cyan), inset 0 0 0 1px rgba(157, 78, 221, .45);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .q-left {
+  color: var(--rog-cyan);
+  font-weight: 600;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w[data-alert="warn"],
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"][data-alert="warn"] {
+  --c: #ffb703;
+  border-color: rgba(255, 183, 3, .75);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w[data-alert="crit"],
+html:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="neon"][data-alert="crit"] {
+  --c: #ff3366;
+  border-color: rgba(255, 51, 102, .85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w[data-alert],
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .sess.busy,
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .sess.waiting,
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .obs-pill.on,
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-onair.on,
+  html.beat-2[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) #approval .ap-card {
+    outline: 1px solid var(--c, var(--rog-cyan));
+    outline-offset: -2px;
+  }
+}
+
+/* Keep the idle panel static. The existing beat clock supplies state changes. */
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w[data-alert="crit"] .t-val b { color: #ff5981; }
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w[data-alert="warn"] .t-val b { color: #ffd171; }
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .bar .fill {
+  background: linear-gradient(90deg, var(--rog-violet), var(--rog-cyan));
+}
+html[data-theme="rog"] .w-media .vol {
+  flex: 0 1 50%;
+  margin-left: auto;
+}
+html[data-theme="rog"] .w-media .m-controls {
+  gap: 10px;
+}
+html[data-theme="rog"] .w-media .ic {
+  width: 48px;
+  height: 48px;
+}
+html[data-theme="rog"] .w-media .ic.play {
+  width: 60px;
+  height: 60px;
+}
+html[data-theme="rog"] .w-media.media-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+}
+html[data-theme="rog"] .w-media.media-compact .m-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  height: 100%;
+}
+html[data-theme="rog"] .w-media.media-compact .m-top {
+  display: flex !important;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+html[data-theme="rog"] .w-media.media-compact .art-wrap {
+  width: 38px;
+  height: 38px;
+}
+html[data-theme="rog"] .w-media.media-compact .m-controls {
+  gap: 10px;
+}
+html[data-theme="rog"] .w-media.media-compact .ic {
+  width: 34px;
+  height: 34px;
+}
+html[data-theme="rog"] .w-media.media-compact .ic.play {
+  width: 42px;
+  height: 42px;
+}
+html[data-theme="rog"] .w-media.media-compact .m-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+html[data-theme="rog"] .w-media.media-compact .m-progress {
+  display: block !important;
+  width: 100%;
+}
+html[data-theme="rog"] .w-media.media-compact .vol {
+  flex: 0 0 auto;
+  width: 60%;
+  margin-left: auto;
+}
+html[data-theme="rog"] .w-media.media-compact .volr::-webkit-slider-runnable-track {
+  height: 3px;
+}
+html[data-theme="rog"] .w-media.media-compact .volr::-webkit-slider-thumb {
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+}
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .key,
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .deck-button,
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .deck-hold {
+  border-bottom: 2px solid var(--k, var(--rog-cyan));
+}
+html[data-theme="rog"]:not(.e-ink) body:not(.night) #dots .on { background-color: var(--rog-cyan); }
+html[data-theme="rog"]:not(.e-ink) body:not(.night) input[type="range"]::-webkit-slider-thumb {
+  border-radius: 3px;
+  border: 1px solid var(--rog-cyan);
+}
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w[data-widget-border="false"] .key,
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w[data-widget-border="false"] .proc,
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w[data-widget-border="false"] .q-card { border: 0; }
+.w[data-widget-shadow="false"] { --rog-bloom: none; }
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w-shortcuts[data-widget-shadow="false"],
+html:not(.e-ink) body:not(.night) .w[data-widget-surface="neon"][data-widget-shadow="false"] { --rog-bloom: none; }
+
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w-gpu[data-alert="crit"] .gd-temp { color: #ff678c; border-color: currentColor; }
+html[data-theme="rog"]:not(.e-ink) body:not(.night) .w-gpu[data-alert="warn"] .gd-temp { color: #ffd175; border-color: currentColor; }
+
+/* Prevent long Windows audio device names from wrapping and overlapping adjacent pills */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .deck-chooser .deck-button {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 32px;
+  height: auto;
+  flex: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+/* Reserve space for Smart Stack indicator pill beneath a full shortcut grid */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-stack .stack-item .w-shortcuts {
+  padding-bottom: 28px !important;
+}
+
+/* Soft bottom scroll fade on scrollable AI session lists */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-sessions .sess-list {
+  padding-bottom: 8px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+}

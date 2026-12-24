@@ -43,6 +43,25 @@ public sealed class AppearanceTests
     });
 
     [Fact]
+    public void NeonSurvivesDiskReloadAtEachScope() => WithConfig("{}", store =>
+    {
+        const string json = """
+            {"display":{"theme":"rog","appearance":{"style":"neon"}},
+             "pages":[{"id":"p","title":"P","appearance":{"style":"neon"},"widgets":[
+              {"type":"stat","w":4,"h":3,"appearance":{"style":"neon","font":"cyber"}}]}]}
+            """;
+        Assert.Null(store.Save(json));
+        var config = new ConfigStore(store.Path).Get();
+        Assert.Equal("rog", config.Display.Theme);
+        Assert.Equal("neon", config.Display.Appearance?.Style);
+        var page = Assert.Single(config.Pages);
+        Assert.Equal("neon", page.Appearance?.Style);
+        var widget = Assert.Single(page.Widgets!);
+        Assert.Equal("neon", widget.Appearance?.Style);
+        Assert.Equal("cyber", widget.Appearance?.Font);
+    });
+
+    [Fact]
     public void DuplicatedWidgetsHaveIndependentAppearance()
     {
         var original = new WidgetConfig { Type = "note", Appearance = new() { Style = "flat", Font = "mono", FontScale = 125, Radius = 24 } };

@@ -780,9 +780,12 @@ export function chart(canvas, series, opts = {}) {
   const [g, w, hh, dpr] = sizeCanvas(canvas);
   g.clearRect(0, 0, w, hh);
   const white = document.body.dataset.theme === 'white';
-  if (opts.grid) {
-    g.strokeStyle = white ? '#bcbcbc' : 'rgba(255,255,255,0.06)';
+  const neon = !eInk && !document.body.classList.contains('night') && (document.body.dataset.theme === 'rog' || canvas.closest('[data-widget-surface="neon"]'));
+  const bloom = neon && !document.documentElement.classList.contains('safe-gfx') && !document.body.classList.contains('no-shadows');
+  if (opts.grid || (neon && canvas.closest('.w-stat'))) {
+    g.strokeStyle = neon ? 'rgba(0,240,255,.12)' : white ? '#bcbcbc' : 'rgba(255,255,255,0.06)';
     g.lineWidth = 1;
+    if (neon) for (let i = 1; i < 8; i++) { const x = w * i / 8; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, hh); g.stroke(); }
     for (let i = 1; i < 4; i++) { const y = Math.round((hh * i) / 4) + 0.5; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
   }
   const top = 4 * dpr, step = w / (HIST - 1);
@@ -804,7 +807,7 @@ export function chart(canvas, series, opts = {}) {
     g.lineTo(x0, hh);
     g.closePath();
     const grad = g.createLinearGradient(0, 0, 0, hh);
-    grad.addColorStop(0, s.color + (white ? '18' : '55'));
+    grad.addColorStop(0, s.color + (neon ? '88' : white ? '18' : '55'));
     grad.addColorStop(1, s.color + '00');
     g.fillStyle = grad;
     g.fill();
@@ -814,6 +817,19 @@ export function chart(canvas, series, opts = {}) {
   for (const s of rendered) {
     trace(s);
     g.strokeStyle = s.color;
+    if (neon) {
+      g.save();
+      if (bloom) { g.lineWidth = 3 * dpr; g.shadowBlur = 5 * dpr; g.shadowColor = s.color; g.stroke(); }
+      g.lineWidth = 1.8 * dpr;
+      g.stroke();
+      const latest = s.data[s.data.length - 1], max = s.max || 1;
+      g.beginPath();
+      g.arc(w - 2 * dpr, hh - Math.min(latest, max) / max * (hh - top), 2 * dpr, 0, Math.PI * 2);
+      g.fillStyle = s.color;
+      g.fill();
+      g.restore();
+      continue;
+    }
     if (white) g.setLineDash(s.dash.map(length => length * dpr));
     g.stroke();
   }
@@ -831,12 +847,12 @@ export function ringSvg(pct, elapsed) {
     const points = `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`;
     tick = `<line class="pace-outline" ${points}/><line class="pace" ${points}/>`;
   }
-  return `<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${r}"/>` +
+  return `<svg viewBox="0 0 100 100"><circle class="rog-ticks" fill="none" cx="50" cy="50" r="34" stroke-dasharray="1 4"/> <circle class="bg" cx="50" cy="50" r="${r}"/>` +
     `<circle class="fg" cx="50" cy="50" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>${tick}</svg>`;
 }
 
 // ---------------------------------------------------------------- metrics (stat, gauge, chart widgets)
-export const shortCpu = (n) => (n || '').replace(/^(AMD|Intel\(R\))\s*/, '').split(' ').slice(0, 4).join(' ');
+export const shortCpu = (n) => (n || '').replace(/^(AMD|Intel\(R\))\s*/, '').replace(/\s+with\s+.*$/i, '').split(' ').slice(0, 4).join(' ');
 export const gpuOf = (s) => s?.pc?.gpu;
 /** All GPUs, main one first (older agents only send pc.gpu). */
 export const gpusOf = (s) => (s?.pc?.gpus?.length ? s.pc.gpus : s?.pc?.gpu ? [s.pc.gpu] : []);
@@ -867,10 +883,10 @@ export const METRICS = {
     sub: (s) => {
       const g = gpuOf(s);
       if (!g) return tp('No GPU data');
-      const parts = [g.temp != null ? `${Math.round(g.temp)}°C` : null, gpuPower(g)].filter(Boolean);
-      if (parts.length) return parts.join(' · ');
       const mem = gpuMem(g);
-      if (mem) return tpv('{mem} memory', { mem: memText(mem) }); // no sensors (Apple GPU)
+      const vram = mem ? `${r1(mem.used)}/${Math.round(mem.total)}G` : null;
+      const parts = [g.temp != null ? `${Math.round(g.temp)}°C` : null, gpuPower(g), vram].filter(Boolean);
+      if (parts.length) return parts.join(' · ');
       return shortGpu(g.name) || tp('Active');
     }, title: (s) => gpuOf(s)?.name },
   ram: { label: 'RAM', name: 'Memory', color: '--ram', unit: 'GB', max: (s) => s.pc?.ramTotalGb || 1, val: (s) => s.pc?.ramUsedGb, fmt: r1,
@@ -888,7 +904,7 @@ export const METRICS = {
   up: { label: 'UPLOAD', name: 'Upload', color: '--up', rate: true, max: netMax, val: (s) => s.pc?.netUpBps },
   ping: { label: 'PING', name: 'Ping', color: '--ping', unit: 'ms', max: () => Math.max(50, ...hist.ping) * 1.2, val: (s) => s.ping?.ms,
     sub: (s) => (s.ping ? tpv('avg {avg} ms · loss {loss}%', { avg: s.ping.avgMs ?? '—', loss: s.ping.lossPct }) : '') },
-  gputemp: { label: 'GPU TEMP', name: 'GPU temperature', color: '--gputemp', unit: '°C', max: () => 100, hot: [75, 85], val: (s) => gpuOf(s)?.temp,
+  gputemp: { label: 'GPU TEMP', name: 'GPU temperature', color: '--gputemp', unit: '°C', max: () => 100, hot: [80, 88], val: (s) => gpuOf(s)?.temp,
     sub: (s) => {
       const g = gpuOf(s);
       if (!g) return tp('No GPU data');
@@ -914,7 +930,7 @@ export const METRICS = {
     } },
   gpuclock: { label: 'GPU CLOCK', name: 'GPU clock', color: '--gpuclock', unit: 'MHz', max: () => Math.max(1000, ...hist.gpuclock) * 1.1, val: (s) => gpuOf(s)?.clock,
     sub: (s) => { const g = gpuOf(s); return g?.memClock != null ? tpv('Memory {n} MHz', { n: Math.round(g.memClock) }) : g?.clock == null ? tp('No clock data') : ''; } },
-  cputemp: { label: 'CPU TEMP', name: 'CPU temperature', color: '--cputemp', unit: '°C', max: () => 100, hot: [75, 85], val: (s) => s.pc?.cpuTemp,
+  cputemp: { label: 'CPU TEMP', name: 'CPU temperature', color: '--cputemp', unit: '°C', max: () => 100, hot: [85, 95], val: (s) => s.pc?.cpuTemp,
     sub: (s) => (s.pc?.cpuTemp == null ? tp('needs LibreHardwareMonitor') : shortCpu(s.pc?.cpuName)) },
   cpupower: { label: 'CPU POWER', name: 'CPU power', color: '--cpupower', unit: 'W', max: () => Math.max(...hist.cpupower, 50), val: (s) => s.pc?.cpuPower,
     sub: (s) => (s.pc?.cpuPower != null ? shortCpu(s.pc?.cpuName) : s.os === 'windows' ? tp('needs LibreHardwareMonitor') : tp('No power data')) },
@@ -1094,7 +1110,8 @@ export function renderStatus(el, o = {}) {
   for (const p of quotaProviders()) {
     const l = p.limits?.[0];
     if (!l || !quotaWanted(providersFor(o), p.id)) continue;
-    const s = h('span', 'qm', h('span', 'sep', '·'), p.name + ' ', h('b', null, Math.round(l.percent) + '%'));
+    const remain = Math.max(0, Math.min(100, Math.round(100 - l.percent)));
+    const s = h('span', 'qm', h('span', 'sep', '·'), p.name + ' ', h('b', null, remain + '% left'));
     if (l.percent >= 95) s.style.color = '#f87171'; else if (l.percent >= 80) s.style.color = '#fbbf24';
     kids.push(s);
   }
@@ -2536,7 +2553,7 @@ export function buildLayout() {
       grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
       grid.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
     }
-    let glass = false;
+    let glass = false, neon = false;
     for (const w of p.widgets) {
       const def = W[w.type];
       if (!def) continue;
@@ -2550,12 +2567,14 @@ export function buildLayout() {
       let inst;
       try { inst = def.create(box, ctx) || {}; } catch (e) { box.replaceChildren(h('div', 'empty', `${w.type}: ${e.message}`)); inst = {}; }
       PhoneBoxAppearance.widget(box, appearance, w.appearance);
+      if (appearance.style === 'neon') neon = true;
       if (appearance.style === 'glass') glass = true;
       mounted.push({ pi, def: inst.needs ? { ...def, needs: inst.needs, always: inst.always ?? def.always } : def, inst, ctx, dirty: true });
     }
     const sec = h('section', 'page', grid);
     // a page with a glass widget draws the glass mesh behind it (appearance.css); the other pages keep their background
     sec.classList.toggle('has-glass', glass);
+    sec.classList.toggle('has-neon', neon);
     // a page's own picture (photo background "A picture for this page"): drawn once, dimmed, over the wallpaper.
     // Without an uploaded picture nothing is drawn, so the page keeps the wallpaper behind every page.
     if (p.photoBg?.enabled && p.photoBg.source === 'image') {
@@ -4488,9 +4507,9 @@ window.onAndroidTheme = systemThemeChanged;
 if (lightQuery?.addEventListener) lightQuery.addEventListener('change', systemThemeChanged);
 
 function applyTheme() {
-  const chosen = cfg.display?.theme;
+  const chosen = cfg.display?.theme || 'rog';
   const theme = chosen === 'system' ? (systemIsLight() ? 'white' : 'default') : chosen;
-  const name = ['amoled', 'midnight', 'warm', 'graphite', 'white', 'instrument', 'terminal', 'neumorphism', 'depth'].includes(theme) ? theme : 'default';
+  const name = ['amoled', 'midnight', 'warm', 'graphite', 'white', 'instrument', 'terminal', 'neumorphism', 'depth', 'rog'].includes(theme) ? theme : 'default';
   document.body.dataset.theme = name;
   // on <html> too: theme-instrument.css sets its colours there, for everything under it (#1260)
   document.documentElement.dataset.theme = name;
@@ -4509,10 +4528,10 @@ export function applyDisplay() {
   // user chose a colour of their own (#1260)
   // and the terminal theme its phosphor green
   const stock = !d.accent || d.accent.toLowerCase() === '#2dd4bf';
-  const accent = (theme === 'instrument' || theme === 'terminal') && stock ? null : hexToRgb(d.accent);
+  const accent = (theme === 'instrument' || theme === 'terminal' || theme === 'rog') && stock ? null : hexToRgb(d.accent);
   const before = DEFAULT_AMBIENT;
   const beforeTint = artTint;
-  DEFAULT_AMBIENT = accent || (theme === 'instrument' ? '255, 106, 43' : theme === 'terminal' ? '51, 255, 102' : '45, 212, 191');
+  DEFAULT_AMBIENT = accent || (theme === 'rog' ? '0, 240, 255' : theme === 'instrument' ? '255, 106, 43' : theme === 'terminal' ? '51, 255, 102' : '45, 212, 191');
   document.documentElement.style.setProperty('--accent', `rgb(${DEFAULT_AMBIENT})`);
   artTint = d.artTint !== false;
   if (before !== DEFAULT_AMBIENT || beforeTint !== artTint || !artTint) setAmbient(artTint ? currentArtColor : null);
@@ -4841,7 +4860,7 @@ export async function poll() {
 // ticks of 250 ms (N = 2 is a half-second on, a half-second off). It only moves while something that pulses is on screen
 // (every page is mounted, side by side, and a stack keeps its other cards in place at opacity 0, so being in the page is not enough), and the
 // tick above is skipped when the panel is not visible or the night screen is up.
-const PULSING = '.sess.busy, .sess.shell, .sess.waiting, .obs-pill.on, .w-onair.on, .dc-mic.on, .radio-card.is-playing, .ls-dot.on, .cam-live.on';
+const PULSING = 'body[data-theme="rog"] .w[data-alert], .w[data-widget-surface="neon"][data-alert], body[data-theme="rog"] #approval:not([hidden]), .sess.busy, .sess.shell, .sess.waiting, .obs-pill.on, .w-onair.on, .dc-mic.on, .radio-card.is-playing, .ls-dot.on, .cam-live.on';
 const pulseShown = (el) => { if (el.closest('.stack-item:not(.active)')) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
 let beatN = 0;
 export const E_INK_REFRESH_MS = 5000;

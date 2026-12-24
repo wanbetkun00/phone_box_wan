@@ -23,8 +23,8 @@ public sealed class AppearanceConfig
 
     internal void Normalize(bool widget = false)
     {
-        Style = Style is "default" or "cards" or "flat" or "borderless" or "seamless" or "glass" ? Style : null;
-        Font = Font is "default" or "sans" or "rounded" or "condensed" or "serif" or "mono" or "custom" ? Font : null;
+        Style = Style is "default" or "cards" or "flat" or "borderless" or "seamless" or "glass" or "neon" ? Style : null;
+        Font = Font is "default" or "sans" or "rounded" or "condensed" or "serif" or "mono" or "custom" or "cyber" ? Font : null;
         FontScale = FontScale is { } s ? Math.Clamp(s, 50, 200) : null;
         Radius = Bound(Radius, 32);
         Gap = widget ? null : Bound(Gap, 24);

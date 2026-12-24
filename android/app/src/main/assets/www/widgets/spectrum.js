@@ -5,6 +5,7 @@ import { W } from '../registry.js';
 import { h, api, D, eInk, E_INK_REFRESH_MS, emit, streaming, t, pages, curPage, idle, DEFAULT_AMBIENT } from '../main.js';
 
 const PALETTES = {
+  rog: [[0, '#00f0ff'], [.58, '#9d4edd'], [1, '#e879f9']],
   classic: [[0, '#16a34a'], [0.55, '#84cc16'], [0.72, '#facc15'], [0.88, '#f97316'], [1, '#ef4444']],
   fire: [[0, '#7f1d1d'], [0.4, '#dc2626'], [0.7, '#f97316'], [1, '#fde047']],
   ice: [[0, '#1e3a8a'], [0.45, '#2563eb'], [0.75, '#22d3ee'], [1, '#f0f9ff']],
@@ -123,6 +124,10 @@ W.spectrum = {
     ro.observe(wrap);
 
     const draw = () => {
+      if (style === 'classic') {
+        const next = document.body.dataset.theme === 'rog' ? PALETTES.rog : PALETTES.classic;
+        if (next !== stops) { stops = next; colors = []; }
+      }
       if (style === 'album') {
         // the cover colour changes with the song: new LED colours only when it does
         const now = document.documentElement.style.getPropertyValue('--ambient').trim() || DEFAULT_AMBIENT;
@@ -133,6 +138,7 @@ W.spectrum = {
       const gap = Math.max(1, Math.round(W2 / bars * 0.18));
       const bw = (W2 - gap * (bars - 1)) / bars;
       const segH = Math.max(2 * dpr, Math.round(H2 / 34)), segGap = Math.max(1, Math.round(segH * 0.35));
+      const capGlow = stops === PALETTES.rog && !eInk && !document.documentElement.classList.contains('safe-gfx') && !document.body.classList.contains('no-shadows');
       const segs = segmented ? Math.max(4, Math.floor((H2 + segGap) / (segH + segGap))) : 0;
       if (segmented && colors.length !== segs) colors = Array.from({ length: segs }, (_, s) => mix(stops, (s + 0.5) / segs));
       let grad = null;
@@ -157,7 +163,8 @@ W.spectrum = {
           g.fillRect(x, H2 - v * H2, w, v * H2);
         }
         if (peaks && peak[i] > 0.5) {
-          g.fillStyle = style === 'single' ? color : document.body.dataset.theme === 'white' ? '#333' : 'rgba(226,232,240,.9)';
+          if (capGlow) { g.shadowBlur = 3 * dpr; g.shadowColor = '#00f0ff'; }
+          g.fillStyle = stops === PALETTES.rog ? '#ffffff' : style === 'single' ? color : document.body.dataset.theme === 'white' ? '#333' : 'rgba(226,232,240,.9)';
           if (segmented) {
             // the cap is one LED, sitting just above the top lit one while the bar is at its peak
             const s = Math.min(segs - 1, Math.round((peak[i] / 100) * segs));
@@ -166,6 +173,7 @@ W.spectrum = {
             const capH = Math.max(2 * dpr, Math.round(H2 / 60));
             g.fillRect(x, Math.max(0, H2 - (peak[i] / 100) * H2 - capH), w, capH);
           }
+          if (capGlow) g.shadowBlur = 0;
         }
       }
     };

@@ -1551,6 +1551,7 @@ public class DisplayThemeConfigTests
     [InlineData("""{"display":{"theme":"instrument"}}""", "instrument")]
     [InlineData("""{"display":{"theme":"terminal"}}""", "terminal")]
     [InlineData("""{"display":{"theme":"neumorphism"}}""", "neumorphism")]
+    [InlineData("""{"display":{"theme":"rog"}}""", "rog")]
     [InlineData("""{"display":{"theme":"depth"}}""", "depth")]
     [InlineData("""{"display":{"theme":"system"}}""", "system")]
     [InlineData("""{"display":{"theme":"unknown"}}""", "default")]

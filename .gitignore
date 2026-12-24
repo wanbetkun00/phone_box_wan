@@ -17,6 +17,16 @@ android/.kotlin/
 *.jks
 *.keystore
 *.p12
+*.pfx
+
+# Local knowledge graph (kept local for Antigravity & Codex)
+graphify-out/
+
+# Local binaries & runtime configs (attach binaries to GitHub Releases instead)
+*.apk
+*.exe
+config.json
+lan-cert.pfx
 
 # Build output
 dist/

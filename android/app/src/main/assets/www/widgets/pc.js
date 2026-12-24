@@ -2690,6 +2690,7 @@ W.gpu = {
       update() {
         const g = gpusOf(D.state)[idx];
         if (!g) {
+          delete box.dataset.alert;
           label.textContent = 'GPU';
           name.textContent = '';
           big.replaceChildren(h('div', 'empty', !D.state ? tp('Waiting…') : idx ? tp('No second GPU') : tp('No GPU data')));
@@ -2697,6 +2698,9 @@ W.gpu = {
           chips.replaceChildren();
           return;
         }
+        if (g.temp >= 88 || g.hotSpot >= 102 || g.util >= 98) box.dataset.alert = 'crit';
+        else if (g.temp >= 80 || g.hotSpot >= 92) box.dataset.alert = 'warn';
+        else delete box.dataset.alert;
         label.textContent = (GPU_VENDOR[g.vendor] || 'GPU') + (g.integrated ? ' · iGPU' : '');
         name.textContent = shortGpu(g.name);
         name.title = g.name;

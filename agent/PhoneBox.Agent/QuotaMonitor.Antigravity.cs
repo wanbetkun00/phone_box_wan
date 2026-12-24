@@ -298,9 +298,13 @@ public sealed partial class QuotaMonitor
     /// <summary>The Windows Credential Manager entry agy keeps its sign-in in (generic credential).</summary>
     internal const string AntigravityCredentialTarget = "gemini:antigravity";
 
+    /// <summary>Known Windows Credential Manager targets used by agy (legacy and unified sign-in).</summary>
+    internal static readonly string[] AntigravityCredentialTargets =
+        [AntigravityCredentialTarget, "gemini:antigravity-unified"];
+
     /// <summary>
     /// Whether agy is known to have a sign-in in the system keyring, checked by its presence only, never its secret:
-    /// on Windows, whether Credential Manager holds <see cref="AntigravityCredentialTarget"/> (the secret is freed
+    /// on Windows, whether Credential Manager holds any of <see cref="AntigravityCredentialTargets"/> (the secret is freed
     /// unread); on Linux, whether the Secret Service holds an unlocked item for it (#1049). Null when that can't be told
     /// (macOS, no such entry, a locked keyring, no <c>gdbus</c>: agy may keep a sign-in in its own files instead), and the
     /// CLI is then run the cautious way.
@@ -311,9 +315,13 @@ public sealed partial class QuotaMonitor
         if (!OperatingSystem.IsWindows()) return null;
         try
         {
-            if (!CredReadW(AntigravityCredentialTarget, 1 /* CRED_TYPE_GENERIC */, 0, out var credential)) return null;
-            CredFree(credential);
-            return true;
+            foreach (var target in AntigravityCredentialTargets)
+            {
+                if (!CredReadW(target, 1 /* CRED_TYPE_GENERIC */, 0, out var credential)) continue;
+                CredFree(credential);
+                return true;
+            }
+            return null;
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException) { return null; }
     }

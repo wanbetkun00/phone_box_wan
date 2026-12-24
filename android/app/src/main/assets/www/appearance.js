@@ -9,10 +9,12 @@
     seamless: { radius: 0, gap: 0, padding: 12, border: true, shadow: false },
     // border and shadow stay unset: the glass surface draws its own rim and depth (appearance.css), and resolve()
     // drops a border or shadow inherited from an earlier layer
+    neon: { radius: 14, gap: 12, padding: 12 },
     glass: { radius: 20, gap: 10, padding: 12 },
   });
   const fonts = Object.freeze({
     default: '',
+    cyber: '"Chakra Petch", system-ui, sans-serif',
     sans: 'Roboto, "Segoe UI", system-ui, sans-serif',
     rounded: '"SF Pro Rounded", "Hiragino Maru Gothic ProN", Quicksand, Nunito, "Trebuchet MS", Roboto, system-ui, sans-serif',
     condensed: '"Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif',
@@ -76,7 +78,7 @@
         result = layer.style === 'default' ? { style: 'default' } : { ...result, ...presets[layer.style], style: layer.style };
         // an inherited border: false or shadow: false (a Flat global appearance with a Glass page, say) would hide the glass rim
         // and depth; a value set on this layer or a later one is applied below and still wins
-        if (layer.style === 'glass') { delete result.border; delete result.shadow; }
+        if (layer.style === 'glass' || layer.style === 'neon') { delete result.border; delete result.shadow; }
       }
       if (typeof layer.font === 'string' && Object.prototype.hasOwnProperty.call(fonts, layer.font)) {
         result.font = layer.font;

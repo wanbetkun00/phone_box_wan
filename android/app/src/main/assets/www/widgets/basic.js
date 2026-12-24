@@ -225,6 +225,12 @@ W.media = {
     box.classList.toggle('media-centered', o.align === 'center');
     box.classList.toggle('media-artwork-fit', o.artworkFit === 'fit');
     const q = (s) => box.querySelector(s);
+    if (w?.h <= 2) {
+      box.classList.add('media-compact');
+      const left = h('div', 'm-left', q('.m-top'), q('.m-controls'));
+      const right = h('div', 'm-right', q('.m-progress'), q('.vol'));
+      box.prepend(left, right);
+    }
     const perApp = o.volume === true; // the app's own volume only when this widget opts in (off by default: master volume)
     const source = ['auto', 'auto-phone', 'phone', 'pc'].includes(o.source) ? o.source : 'auto';
     box.classList.toggle('phone-song', source === 'phone');
@@ -597,6 +603,23 @@ W.stat = {
         const s = D.state;
         if (!s) return;
         const load = m.pct?.(s);
+        let alertLevel = '';
+        if (o.metric === 'cpu') {
+          const temp = s.pc?.cpuTemp;
+          const util = s.pc?.cpu;
+          if (temp >= 95 || util >= 98) alertLevel = 'crit';
+          else if (temp >= 85 || util >= 92) alertLevel = 'warn';
+        } else if (o.metric === 'gpu') {
+          const g = gpusOf(s)[0];
+          if (g?.temp >= 88 || g?.hotSpot >= 102 || g?.util >= 98) alertLevel = 'crit';
+          else if (g?.temp >= 80 || g?.hotSpot >= 92) alertLevel = 'warn';
+        } else {
+          const raw = m.hot ? m.val(s) : load;
+          const limits = m.hot || [85, 95];
+          if (raw >= limits[0]) alertLevel = raw >= limits[1] ? 'crit' : 'warn';
+        }
+        if (alertLevel) box.dataset.alert = alertLevel;
+        else delete box.dataset.alert;
         const [v, u] = ram ? [load == null ? '—' : String(Math.round(load)), tp('%')] : metricText(m, s);
         val.textContent = v;
         unit.textContent = u;
@@ -627,6 +650,8 @@ W.gauge = {
         const raw = m.pct ? m.pct(s) : m.val(s);
         const p = raw == null ? 0 : (raw / (m.pct ? 100 : m.max(s))) * 100;
         const warn = m.hot ? (raw > m.hot[1] ? 'var(--err)' : raw > m.hot[0] ? 'var(--warn)' : '') : (p >= 95 ? 'var(--err)' : p >= 85 ? 'var(--warn)' : '');
+        if (warn) box.dataset.alert = warn === 'var(--err)' ? 'crit' : 'warn';
+        else delete box.dataset.alert;
         dial.style.setProperty('--qc', warn || 'var(--q)');
         // the ring is rebuilt only when it changes: a state frame arrives every second, and most leave it as it was
         const next = ringSvg(p);
@@ -769,7 +794,7 @@ W.meters = {
         const selected = gpus[selectedIndex], gpuMemory = gpuMem(selected);
         if (gpuMemory) rows.push(meter(`${gpuMemory.label === 'VRAM' ? 'VRAM' : 'GPU'} · ${shortGpu(selected.name)}`,
           `${r1(gpuMemory.used)} / ${Math.round(gpuMemory.total)} ${tp('GB')}`, (gpuMemory.used / gpuMemory.total) * 100, cssVar('--gpu')));
-        const disks = h('div', 'disks', ...(pc.disks || []).map((dk) => meter(dk.name === '/' ? tp('DISK') : dk.name, Math.round((dk.usedGb / dk.totalGb) * 100) + '%', (dk.usedGb / dk.totalGb) * 100, '#94a3b8')));
+        const disks = h('div', 'disks', ...(pc.disks || []).map((dk) => meter(dk.name === '/' ? tp('DISK') : dk.name, `${Math.round(dk.usedGb)}/${Math.round(dk.totalGb)}G`, (dk.usedGb / dk.totalGb) * 100, '#94a3b8')));
         list.replaceChildren(...rows, disks);
     };
     return {
@@ -913,11 +938,12 @@ W.quotas = {
         for (const l of p.limits) {
           const pace = paceInfo(l);
           const dial = h('div', 'q-dial');
+          const remain = Math.max(0, Math.min(100, Math.round(100 - l.percent)));
           if (l.percent >= 95 || l.severity === 'critical') dial.style.setProperty('--qc', 'var(--err)');
           else if (l.percent >= 80 || l.severity === 'warning') dial.style.setProperty('--qc', 'var(--warn)');
-          dial.innerHTML = ringSvg(l.percent, pace?.elapsed); // numbers only
-          dial.appendChild(h('div', 'q-pct', String(Math.round(l.percent)), h('small', null, '%')));
-          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-meta', h('div', 'q-label', quotaText(l.label)), p.id === 'codex' ? h('div', 'q-left', tpv('{n}% left', { n: Math.max(0, Math.round(100 - l.percent)) })) : null, h('div', 'q-reset', fmtReset(l.resetsAt) || quotaText(l.resetDescription) || ''),
+          dial.innerHTML = ringSvg(remain, pace?.elapsed); // remaining % on the dial
+          dial.appendChild(h('div', 'q-pct', String(remain), h('small', null, '%')));
+          rings.appendChild(h('div', 'q-ring', dial, h('div', 'q-meta', h('div', 'q-label', quotaText(l.label)), h('div', 'q-left', tpv('{n}% left', { n: remain })), h('div', 'q-reset', fmtReset(l.resetsAt) || quotaText(l.resetDescription) || ''),
             pace ? h('div', 'q-pace ' + pace.cls, pace.text) : null)));
         }
         if (!p.limits.length) rings.appendChild(h('div', 'q-reset', tp('No data')));
