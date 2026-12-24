@@ -227,8 +227,9 @@ W.media = {
     const q = (s) => box.querySelector(s);
     if (w?.h <= 2) {
       box.classList.add('media-compact');
-      const left = h('div', 'm-left', q('.m-top'), q('.m-controls'));
-      const right = h('div', 'm-right', q('.m-progress'), q('.vol'));
+      const mTop = q('.m-top'), mControls = q('.m-controls'), mProgress = q('.m-progress'), mVol = q('.vol');
+      const left = h('div', 'm-left', mTop, mControls);
+      const right = h('div', 'm-right', mProgress, mVol);
       box.prepend(left, right);
     }
     const perApp = o.volume === true; // the app's own volume only when this widget opts in (off by default: master volume)

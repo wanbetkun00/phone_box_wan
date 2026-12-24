@@ -318,46 +318,89 @@ html[data-theme="rog"] .w-media .ic.play {
 }
 html[data-theme="rog"] .w-media.media-compact {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   padding: 8px 14px;
 }
 html[data-theme="rog"] .w-media.media-compact .m-left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
+  gap: 4px;
   min-width: 0;
   height: 100%;
+  overflow: hidden;
 }
 html[data-theme="rog"] .w-media.media-compact .m-top {
   display: flex !important;
-  flex: 1;
+  flex: 0 1 auto;
+  align-items: center;
   min-width: 0;
-  gap: 8px;
+  gap: 10px;
+  overflow: hidden;
+}
+html[data-theme="rog"] .w-media.media-compact .m-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+html[data-theme="rog"] .w-media.media-compact .m-app {
+  font-size: 10px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="rog"] .w-media.media-compact .m-title {
+  font-size: 13px;
+  line-height: 1.2;
+  display: block;
+  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="rog"] .w-media.media-compact .m-artist {
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 html[data-theme="rog"] .w-media.media-compact .art-wrap {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+html[data-theme="rog"] .w-media.media-compact .m-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+  flex: 0 0 auto;
+}
+html[data-theme="rog"] .w-media.media-compact .ic {
   width: 38px;
   height: 38px;
 }
-html[data-theme="rog"] .w-media.media-compact .m-controls {
-  gap: 10px;
-}
-html[data-theme="rog"] .w-media.media-compact .ic {
-  width: 34px;
-  height: 34px;
+html[data-theme="rog"] .w-media.media-compact .ic svg {
+  width: 24px;
+  height: 24px;
 }
 html[data-theme="rog"] .w-media.media-compact .ic.play {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
 }
 html[data-theme="rog"] .w-media.media-compact .m-right {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+  height: 100%;
 }
 html[data-theme="rog"] .w-media.media-compact .m-progress {
   display: block !important;
@@ -366,7 +409,8 @@ html[data-theme="rog"] .w-media.media-compact .m-progress {
 html[data-theme="rog"] .w-media.media-compact .vol {
   flex: 0 0 auto;
   width: 60%;
-  margin-left: auto;
+  margin-left: 0;
+  margin-right: auto;
 }
 html[data-theme="rog"] .w-media.media-compact .volr::-webkit-slider-runnable-track {
   height: 3px;
