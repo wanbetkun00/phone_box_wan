@@ -160,10 +160,10 @@ test('Arabic panel keeps controls, measurements and signed temperatures in physi
       parts.slice(1).every((part, index) => part.left >= parts[index].right - 1)];
   });
   expect(bounds).toEqual([true, true, true]);
-  const ordered = page.locator('.m-controls [data-media], .m-controls .vol');
+  const ordered = page.locator('.m-controls [data-media]');
   const x = await ordered.evaluateAll(elements => elements.map(el => el.getBoundingClientRect().left));
   expect(x).toEqual([...x].sort((a, b) => a - b));
-  for (const selector of ['.m-progress .bar', '.m-progress .times', '.m-controls .volr',
+  for (const selector of ['.m-progress .bar', '.m-progress .times', '.w-media .volr',
     '.w-stat .t-val', '.w-gauge .g-val', '.w-meters .track', '.w-meters .m-row span:last-child']) {
     await expect(page.locator(selector).first()).toHaveCSS('direction', 'ltr');
   }

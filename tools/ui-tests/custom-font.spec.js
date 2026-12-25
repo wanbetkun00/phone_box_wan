@@ -45,7 +45,7 @@ test('an uploaded font is fetched with its revision and the panel header, and us
   expect(asked[0].headers()['x-phonebox-panel']).toBe('1');
   // a variable font covers every weight, so bold is not drawn from the regular one
   expect(await page.evaluate(() => [...document.fonts].find((f) => f.family.replace(/"/g, '') === 'PB Custom').weight)).toBe('1 1000');
-  expect(await page.locator('.w-note').first().evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?PB Custom"?, Roboto/);
+  expect(await page.locator('.w-note').first().evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?PB Custom"?, "?Chakra Petch"?/);
   // a widget with a font of its own keeps it
   await expect(page.locator('.w-note').nth(1)).not.toHaveClass(/has-widget-font|has-custom-font/);
   expect(await page.locator('.w-note').nth(1).evaluate((el) => getComputedStyle(el).fontFamily)).not.toContain('PB Custom');

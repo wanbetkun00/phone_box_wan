@@ -76,12 +76,12 @@ test('glass appearance is opt-in, translucent and never blurs the background',as
     {id:'note',type:'note',x:6,y:0,w:6,h:6,options:{text:'Appearance sample'}}
   ]}];
   const stat=page.locator('.w-stat'),note=page.locator('.w-note');
-  await show(page,{pages});
+  await show(page,{pages,display:{theme:'default'}});
   await expect(stat).not.toHaveAttribute('data-widget-surface','glass');
   expect(await css(stat,'backgroundImage')).toBe('none');
   const noteColour=await css(note,'backgroundImage');
 
-  await show(page,{pages,display:{appearance:{style:'glass'}}});
+  await show(page,{pages,display:{theme:'default',appearance:{style:'glass'}}});
   await expect(stat).toHaveAttribute('data-widget-surface','glass');
   await expect.poll(()=>css(page.locator('.grid'),'gap')).toBe('10px');
   expect(await css(stat,'borderTopLeftRadius')).toBe('20px');

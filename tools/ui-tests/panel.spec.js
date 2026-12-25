@@ -492,7 +492,7 @@ test('a GPU without sensors (Apple) shows its memory, not 0 degrees', async ({ p
     const nvidia = { pc: { gpu: { name: 'RTX', util: 5, temp: 61.4, power: 120.2, vramUsed: 2, vramTotal: 16, fan: 30, clock: 1800 } } };
     return { gpu: METRICS.gpu.sub(apple), temp: METRICS.gputemp.sub(apple), ram: METRICS.ram.sub(apple), nvidia: METRICS.gpu.sub(nvidia), nvidiaTemp: METRICS.gputemp.sub(nvidia) };
   });
-  expect(labels).toEqual({ gpu: '2 / 16 GB memory', temp: 'No GPU data', ram: '9.5 / 16 GB', nvidia: '61°C · 120 W', nvidiaTemp: 'Fan 30% · 1800 MHz' });
+  expect(labels).toEqual({ gpu: '2/16G', temp: 'No GPU data', ram: '9.5 / 16 GB', nvidia: '61°C · 120 W · 2/16G', nvidiaTemp: 'Fan 30% · 1800 MHz' });
 });
 
 test('the CPU tile shows the package power next to the temperature, like the GPU tile (#442)', async ({ page }) => {
@@ -509,7 +509,7 @@ test('the CPU tile shows the package power next to the temperature, like the GPU
   });
   // Windows gets its power from LibreHardwareMonitor, so the empty tile says what to install; elsewhere it can't help
   expect(labels).toEqual({ both: '62°C · 15 W', temp: '62°C', power: '15 W', none: true, value: 14.6,
-    sub: 'Ryzen 5 5500U with', windows: 'needs LibreHardwareMonitor', linux: 'No power data', mac: 'No power data' });
+    sub: 'Ryzen 5 5500U', windows: 'needs LibreHardwareMonitor', linux: 'No power data', mac: 'No power data' });
 });
 
 test('a metric tile and a gauge can show the CPU power', async ({ page }) => {
@@ -544,7 +544,7 @@ test('an AMD or Intel GPU without vendor tools shows its temperature, power shar
     return { amd: METRICS.gpu.sub(amd), amdPower: METRICS.gpupower.sub(amd), amdPowerUnit: METRICS.gpupower.unit(amd),
       igpu: METRICS.vram.sub(igpu), hot: METRICS.hotspot.sub(lhm), hotMissing: METRICS.hotspot.sub(amd), temp: METRICS.gputemp.sub(lhm) };
   });
-  expect(labels).toEqual({ amd: '54°C · 12% power', amdPower: 'of the power limit', amdPowerUnit: '%', igpu: '1.5 / 16 GB',
+  expect(labels).toEqual({ amd: '54°C · 12% power · 6/24G', amdPower: 'of the power limit', amdPowerUnit: '%', igpu: '1.5 / 16 GB',
     hot: 'Edge 52° · Memory 58°', hotMissing: 'needs LibreHardwareMonitor', temp: 'Hot spot 71° · Fan 42%' });
 });
 

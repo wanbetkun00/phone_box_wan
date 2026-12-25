@@ -463,7 +463,7 @@ test('a placed plugin widget is left alone by the panel while there is no plugin
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto('/panel/');
+  await page.goto('/panel/style.css');
   await page.evaluate(() => {
     localStorage.clear();
     localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [], display: { language: 'en' },
@@ -473,7 +473,7 @@ test('a placed plugin widget is left alone by the panel while there is no plugin
         { id: 's', type: 'stack', x: 6, y: 0, w: 4, h: 2, options: { widgets: [{ id: 'c1', type: 'plugin:weather-station:outdoor', enabled: true, options: {} }] } },
       ] }] }));
   });
-  await page.reload();
+  await page.goto('/panel/');
   await expect(page.locator('.w-clock')).toBeVisible();
   // the only element for the plugin type is the Smart Stack's card; the widget placed on the page itself is not drawn
   await expect(page.locator('.w-plugin\\:weather-station\\:outdoor')).toHaveCount(1);

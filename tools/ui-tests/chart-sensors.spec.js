@@ -11,7 +11,7 @@ test('every chart area is painted before the first metric line', async ({ page }
       fill: () => order.push('area'),
       stroke: () => order.push(context.strokeStyle),
     };
-    const canvas = { clientWidth: 200, clientHeight: 100, getContext: () => context };
+    const canvas = { closest: () => null, clientWidth: 200, clientHeight: 100, getContext: () => context };
     chart(canvas, [
       { data: [78, 79, 78], color: '#ffcc00', max: 100 },
       { data: [80, 77, 80], color: '#00cc00', max: 100 },

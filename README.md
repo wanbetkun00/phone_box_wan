@@ -9,6 +9,8 @@
 [![Android](https://img.shields.io/badge/Android-versionCode%2089-3ddc84?style=for-the-badge&logo=android&logoColor=white)](android/app/build.gradle.kts)
 [![.NET](https://img.shields.io/badge/Agent-.NET%2010%20Win--x64-512bd4?style=for-the-badge&logo=dotnet)](agent/PhoneBox.Agent/PhoneBox.Agent.csproj)
 
+Danh mục hiện có **163 widgets** và **33 templates**.
+
 *Dựa trên dự án mã nguồn mở [PhoneBox](README.upstream.md) của `ersinkoc`, tùy chỉnh và tối ưu bởi **wanbetkun00**.*
 
 </div>

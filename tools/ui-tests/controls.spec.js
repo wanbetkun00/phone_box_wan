@@ -4,7 +4,7 @@ async function show(page, type, options = {}, { w = 12, h = 6, x = 0, y = 0, wid
   await page.goto('/panel/style.css');
   await page.evaluate(({ type, options, w, h, x, y, widgets }) => {
     localStorage.clear();
-    localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
+    localStorage.setItem('pb-demo-config', JSON.stringify({ display: { theme: 'default' }, night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type, x, y, w, h, options }, ...widgets] }] }));
   }, { type, options, w, h, x, y, widgets });
   await page.goto('/panel/');
@@ -1216,7 +1216,7 @@ test('power buttons in a small widget do not lie on top of each other', async ({
   await page.goto('/panel/style.css');
   await page.evaluate(() => {
     localStorage.clear();
-    localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [],
+    localStorage.setItem('pb-demo-config', JSON.stringify({ display: { theme: 'default' }, night: { enabled: false }, shortcuts: [],
       pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type: 'power-controls', x: 0, y: 0, w: 3, h: 2, options: {} }] }] }));
   });
   await page.goto('/panel/');
@@ -1240,7 +1240,7 @@ test.describe('power buttons under a finger', () => {
     await page.goto('/panel/style.css');
     await page.evaluate(() => {
       localStorage.clear();
-      localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, shortcuts: [], controls: { allowPower: true },
+      localStorage.setItem('pb-demo-config', JSON.stringify({ display: { theme: 'default' }, night: { enabled: false }, shortcuts: [], controls: { allowPower: true },
         pages: [{ id: 'controls', title: 'Controls', widgets: [{ id: 'control', type: 'power-controls', x: 0, y: 0, w: 3, h: 2, options: {} }] }] }));
     });
     await page.goto('/panel/');

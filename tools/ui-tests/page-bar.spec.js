@@ -27,7 +27,7 @@ test('always shown at the bottom: names to tap, and the pages keep clear of the 
   await expect(page.locator('#dots .dot-nm').nth(3)).toBeVisible();
   await expect(page.locator('#dots .dot-nm').nth(3)).toHaveText('Games');
   const box = await pagerBox(page);
-  expect(box.h).toBe(400 - 52);
+  expect(box.h).toBe(400 - 42);
   const bar = await page.locator('#dots').boundingBox();
   expect(Math.round(bar.y)).toBeGreaterThanOrEqual(box.h - 1);
   await page.locator('#dots .dot').nth(3).click();

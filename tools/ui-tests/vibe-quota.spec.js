@@ -47,12 +47,12 @@ test('unticking Vibe in the shared list hides its card', async ({ page }) => {
   await expect(cards(page)).toHaveText(['Claude']);
 });
 
-test('the Vibe quota card shows the plan and percentage', async ({ page }) => {
+test('the Vibe quota card shows the plan and remaining percentage', async ({ page }) => {
   await panel(page, { providers: ['vibe'] }, ['claude']);
   const plan = page.locator('.w-quotas .q-card:not(.q-overview-card) .q-plan');
   await expect(plan).toHaveText('Pro');
   const pct = page.locator('.w-quotas .q-card:not(.q-overview-card) .q-pct');
-  await expect(pct).toHaveText('66%');
+  await expect(pct).toHaveText('35%');
 });
 
 test('Settings: Vibe is ticked by default, and unticking it removes it from the shared list', async ({ page }) => {
