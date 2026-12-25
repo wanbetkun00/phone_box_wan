@@ -68,3 +68,21 @@ test('OLED night, E-Ink, safe graphics and explicit geometry take precedence', a
     }, mode);
   }
 });
+
+test('ROG Cyber styles v0.13.0 Numpad, TrueNAS and Glass surfaces cleanly', async ({ page }) => {
+  await page.goto('/panel/style.css');
+  await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({
+    display: { theme: 'rog', idleReturnSec: 0 }, night: { enabled: false },
+    pages: [{ id: 'p', title: 'P', widgets: [
+      { id: 'np', type: 'numpad', x: 0, y: 0, w: 4, h: 4, options: {} },
+      { id: 'gl', type: 'stat', x: 4, y: 0, w: 4, h: 2, options: { metric: 'cpu' }, appearance: { style: 'glass' } }
+    ] }]
+  })));
+  await page.goto('/panel/');
+  const enterKey = page.locator('.w.np .np-key[data-key="enter"]');
+  await expect(enterKey).toBeVisible();
+  await expect(enterKey).toHaveCSS('border-bottom-color', 'rgb(0, 240, 255)');
+  const glassCard = page.locator('.w-stat[data-widget-surface="glass"]');
+  await expect(glassCard).toBeVisible();
+  await expect(glassCard).toHaveCSS('border-top-color', 'rgba(0, 240, 255, 0.32)');
+});

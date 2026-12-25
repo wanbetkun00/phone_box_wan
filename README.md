@@ -4,12 +4,12 @@
 
 **Bảng điều khiển phụ (Desk Panel) biến điện thoại Android thành màn hình theo dõi PC, trình phát nhạc & AI Quota mang phong cách ROG Cyber.**
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-00f0ff?style=for-the-badge&logo=github)](https://github.com/wanbetkun00/phone_box_wan/releases)
-[![Base](https://img.shields.io/badge/base-PhoneBox%20v0.11.3-9d4edd?style=for-the-badge)](https://github.com/ersinkoc/phonebox)
-[![Android](https://img.shields.io/badge/Android-versionCode%2089-3ddc84?style=for-the-badge&logo=android&logoColor=white)](android/app/build.gradle.kts)
+[![Release](https://img.shields.io/badge/release-v1.1.0-00f0ff?style=for-the-badge&logo=github)](https://github.com/wanbetkun00/phone_box_wan/releases)
+[![Base](https://img.shields.io/badge/base-PhoneBox%20v0.13.0-9d4edd?style=for-the-badge)](https://github.com/ersinkoc/phonebox)
+[![Android](https://img.shields.io/badge/Android-versionCode%2093-3ddc84?style=for-the-badge&logo=android&logoColor=white)](android/app/build.gradle.kts)
 [![.NET](https://img.shields.io/badge/Agent-.NET%2010%20Win--x64-512bd4?style=for-the-badge&logo=dotnet)](agent/PhoneBox.Agent/PhoneBox.Agent.csproj)
 
-Danh mục hiện có **163 widgets** và **33 templates**.
+Danh mục hiện có **167 widgets** và **36 templates**.
 
 *Dựa trên dự án mã nguồn mở [PhoneBox](README.upstream.md) của `ersinkoc`, tùy chỉnh và tối ưu bởi **wanbetkun00**.*
 
@@ -21,6 +21,7 @@ Danh mục hiện có **163 widgets** và **33 templates**.
 
 ### 🎨 Theme ROG Cyber
 - Phong cách neon **Cyan (`#00f0ff`) / Violet (`#9d4edd`)** với bộ font **Chakra Petch** tích hợp sẵn.
+- Tối ưu tương thích với toàn bộ widget và bề mặt mới của `v0.13.0`: phím cơ **Numpad** phát sáng khi nhấn, bảng thông số **TrueNAS / Unraid**, bề mặt **Glass** obsidian tương phản cao và plugin trong suốt.
 - **Tắt nhấp nháy viền** widget phát nhạc (`.w-media.playing`) để đỡ rối mắt khi nghe nhạc lâu.
 - Giữ hiệu ứng cảnh báo trực quan cho thông số hệ thống và trạng thái phiên làm việc AI.
 

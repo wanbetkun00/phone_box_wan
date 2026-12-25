@@ -465,3 +465,99 @@ html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-sessions .ses
   padding-bottom: 8px;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
 }
+
+/* v0.13.0 Numpad: mechanical cyber keycaps with crisp press feedback */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.np .np-key,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w.np[data-widget-surface="neon"] .np-key {
+  font-family: var(--widget-font, "Chakra Petch", system-ui, sans-serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: 8px 3px;
+  background: rgba(14, 18, 30, .92);
+  border: 1px solid rgba(157, 78, 221, .34);
+  border-bottom: 2px solid rgba(157, 78, 221, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .08s ease, background-color .1s ease, border-color .1s ease, box-shadow .1s ease;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.np .np-key.np-digit,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w.np[data-widget-surface="neon"] .np-key.np-digit {
+  background: rgba(20, 26, 42, .96);
+  border-color: rgba(0, 240, 255, .30);
+  border-bottom-color: rgba(0, 240, 255, .64);
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.np .np-key[data-key="enter"],
+html:not(.e-ink) body:not(.e-ink):not(.night) .w.np[data-widget-surface="neon"] .np-key[data-key="enter"] {
+  background: linear-gradient(160deg, rgba(0, 240, 255, .18), rgba(157, 78, 221, .16));
+  border-color: rgba(0, 240, 255, .58);
+  border-bottom-color: var(--rog-cyan);
+  color: #f4fcff;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.np .np-key:active,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w.np[data-widget-surface="neon"] .np-key:active {
+  transform: translateY(1px);
+  background: rgba(0, 240, 255, .20);
+  border-color: var(--rog-cyan);
+  box-shadow: var(--rog-bloom);
+}
+
+/* v0.13.0 TrueNAS / Unraid NAS: structured obsidian sub-panels & tabular telemetry */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-blk,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-pool,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-blk,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-pool {
+  background: rgba(14, 18, 30, .78);
+  border-color: rgba(0, 240, 255, .22);
+  border-radius: 10px 3px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-v,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-upv,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-ring > b,
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .q-overview-card .q-ov-val,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-v,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-upv,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-ring > b {
+  font-family: var(--widget-font, "Chakra Petch", system-ui, sans-serif);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--rog-text, 0 0 10px rgba(var(--ambient), .26));
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas .tn-gauge,
+html:not(.e-ink) body:not(.e-ink):not(.night) .w-truenas[data-widget-surface="neon"] .tn-gauge {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 7px, transparent 7px, transparent 9px);
+}
+
+/* v0.13.0 Glass & transparent plugin surfaces under ROG Cyber: high-contrast obsidian frost */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night):not(.has-wallpaper) .page.has-glass::before {
+  background:
+    radial-gradient(48% 58% at 90% 12%, rgba(0, 240, 255, .22), transparent 68%),
+    radial-gradient(42% 52% at 50% 4%, rgba(56, 189, 248, .12), transparent 66%),
+    radial-gradient(46% 56% at 10% 88%, rgba(157, 78, 221, .30), transparent 70%),
+    #05060b;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w.card[data-widget-surface="glass"]:not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html) {
+  background: linear-gradient(145deg, rgba(16, 22, 38, calc(.72 * var(--tile-fill, 1))), rgba(8, 11, 20, calc(.56 * var(--tile-fill, 1))));
+  border-color: rgba(0, 240, 255, .32);
+  border-radius: var(--widget-radius, 12px) 3px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w[data-widget-surface="glass"] :is(.proc, .q-card) {
+  background: linear-gradient(145deg, rgba(16, 22, 38, .72), rgba(8, 11, 20, .54));
+  border-color: rgba(0, 240, 255, .28);
+  border-radius: var(--widget-radius, 12px) 3px;
+}
+
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-plugin[data-widget-surface="borderless"],
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-plugin[data-widget-surface="glass"] {
+  background-image: none;
+}
+
+/* AI Quotas list scroll fade */
+html[data-theme="rog"]:not(.e-ink) body:not(.e-ink):not(.night) .w-quotas .q-list {
+  padding-bottom: 6px;
+}
